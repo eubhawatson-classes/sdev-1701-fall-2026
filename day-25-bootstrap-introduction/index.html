@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Additional Information -->
+    <meta name="author" content="">
+    <meta name="description" content="">
+
+    <title>Introduction to Bootstrap</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+</head>
+
+<body>
+    <header class="bg-success text-light text-center py-5">
+        <section class="container">
+            <h1 class="display-4">Why the Capybara is the Best Boy of the Rodent World</h1>
+
+            <p class="fs-3 fw-light">The capybara is basically a dog-sized guinea pig. What’s not to love?</p>
+        </section>
+    </header>
+
+    <!-- 
+        Bootstrap Grid System
+
+        In order for the Bootstrap grid system to work, we need a .row and one or more .col items (columns) inside of a container. 
+        
+        .container > .row > .col
+    -->
+    <main class="container my-5 py-5">
+        <!-- A row behaves just like a flex container, and therefore can use flex utilities / properties like justify-content and align-items. -->
+        <section class="row justify-content-center">
+            <div class="text-center">
+                <h2 class="fs-1 fw-light">We love these little guys – and you should, too!</h2>
+
+                <img src="img/capy-in-a-hat.webp" alt="Best Boy of the Rodent World" class="w-25 rounded-circle mt-3 mb-4">
+            </div>
+
+            <!-- 
+                We want to restrict the overall width of this text container as our viewport grows / gets wider. We can use the BS Grid System for this.
+
+                col-breakpoint-X
+
+                There are six breakpoints (viewport widths where we can change the layout) and twelve columns in a row. We can make one column span multiple spaces.
+            -->
+            <div class="col-md-10 col-lg-8 col-xxl-6">
+                <p>As it turns out, the largest rodent in the world also has the most chill. It will get along with almost any animal it comes across, which it why it has numerous ‘Animals Sitting on Capybaras’ blogs dedicated to it. </p>
+
+                <p>They spend most of their lives chilling in the grasslands and nearby bodies of water. Since they live in groups of 10-20, it’s kinda like the wild animal version of an office water cooler. And maybe they’re not fluffy or cuddly — more coarse and wiry — but they do look like they’d be really good listeners. </p>
+            </div>
+        </section> <!-- end of .row -->
+
+        <aside class="row justify-content-center align-items-center my-5">
+            <!-- 
+                The picture element gives our browser an option between different images that it can show or render in the exact same place.
+
+                source -> this is always the images for wider layouts (listed widest to narrowest); each one has a condition that the browser must meet in order to use that defined source.
+
+                img -> this is our default, so it will be the smallest or mobile image.
+            -->
+            <div class="col-md-10 col-lg-6 col-xl-5 col-xxl-4">
+                <picture>
+                    <source srcset="img/capy-lg.webp" media="(min-width: 993px)">
+                    <img src="img/capy-sm.webp" alt="A fully-grown capybara in the water." class="img-fluid rounded">
+                </picture>
+            </div> <!-- end of .col -->
+
+            <div class="col-md-10 col-lg-6 col-xl-5 col-xxl-4 mt-5 mt-lg-0">
+                <div class="card shadow-sm">
+                    <h2 class="card-header bg-success text-white text-center py-4">Capybara Fast Facts</h2>
+
+                    <div class="card-body">
+                        <ul>
+                            <li>Native to South America</li>
+                            <li>An absolute unit</li>
+                            <li>Eats a lot of grass*</li>
+                            <li>Giving head pats feels like petting a coconut</li>
+                            <li>About as clever as a bag of hammers (and just as heavy)</li>
+                            <li>Several zoos in Japan let them hang out in onsen during the winter</li>
+                        </ul>
+                    </div> <!-- end of .card-body -->
+
+                    <div class="card-footer">
+                        <p class="text-muted mb-0">* and also their own poop, which makes them even more like dogs than we could have ever imagined. </p>
+                    </div> <!-- end of .card-footer -->
+                </div> <!-- end of .card -->
+            </div> <!-- end of .col -->
+        </aside> <!-- end of .row -->
+    </main> <!-- end of .container -->
+
+    <footer class="mt-5 text-bg-dark text-center">
+        <section class="container py-5">
+            <h2 class="fs-4 fw-light">Capybara Aficionados</h2>
+            <p class="mb-0">Copyright &copy;
+                <!-- This is a sneaky cheat to keep the year up to date. -->
+                <script>document.write(new Date().getFullYear())</script>
+            </p>
+        </section>
+    </footer>
+</body>
+
+</html>
