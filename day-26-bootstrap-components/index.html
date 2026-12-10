@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adoption Page</title>
+
+  <!-- Bootstrap CSS (inside HTML as requested) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+
+  <!-- Your custom CSS -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+  <header class="bg-primary">
+    <section class="container">
+      <!-- BS Navbar Component -->
+      <nav class="navbar navbar-expand-xl bg-primary" data-bs-theme="dark">
+        <div class="container-fluid">
+          <a class="navbar-brand link-light" href="index.html">
+            <h1 class="display-6">Happy Trails Rescue</h1>
+          </a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+              <li class="nav-item">
+                <a class="nav-link active link-light" href="#">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link link-light" href="#" aria-current="page">Available Dogs</a>
+              </li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle link-light" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  More Info
+                </a>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="#">Success Stories</a></li>
+                  <li><a class="dropdown-item" href="#">Volunteer</a></li>
+                  <li>
+                    <hr class="dropdown-divider">
+                  </li>
+                  <li><a class="dropdown-item" href="#">Foster Programme</a></li>
+                </ul>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link link-light">Contact Us</a>
+              </li>
+            </ul>
+            <form class="d-flex" role="search">
+              <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" />
+              <button class="btn btn-outline-light" type="submit">Search</button>
+            </form>
+          </div>
+        </div>
+      </nav>
+    </section>
+  </header>
+  <main>
+    <!-- 
+      BS Grid System
+
+      You always need the following structure: 
+
+      .container > .row > .col
+    -->
+    <div class="container my-5">
+      <div class="row justify-content-center">
+
+        <!-- Think of columns as a flex item. This grouping means that the card will always stay stacked on top of the list-group navigation. -->
+        <div class="col-lg-4">
+          <!-- Card (Current Dog) -->
+          <section>
+            <div class="card mb-3 text-center">
+              <img src="img/charlie.png" alt="Charlie's Profile Photo" class="card-img-top">
+              <div class="card-body">
+                <h2 class="card-title">Charlie</h2>
+                <p class="mb-1 fst-italic">“Loyal, goofy, and always up for a cuddle.”</p>
+                <p class="mb-0">Male, 4 years old — Labrador Retriever Mix</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Navigation (Aside) -->
+          <aside>
+            <h2>Adoptable Dogs</h2>
+            <nav>
+              <!-- ul>li*5>a[href="#"] -->
+              <ul class="list-group list-group-flush mb-3 rounded border">
+                <li class="list-group-item p-0"><a href="#" class="px-3 py-2">Bella – 2 y/o Golden</a></li>
+                <li class="list-group-item p-0"><a href="#" class="px-3 py-2">Rocky – 5 y/o Boxer Mix</a></li>
+                <li class="list-group-item p-0"><a href="#" class="px-3 py-2">Luna – 1 y/o Husky</a></li>
+                <li class="list-group-item p-0"><a href="#" class="px-3 py-2">Max – 3 y/o Collie</a></li>
+                <li class="list-group-item p-0"><a href="#" class="px-3 py-2">Daisy – 4 y/o Beagle</a></li>
+              </ul>
+            </nav>
+          </aside>
+        </div> <!-- end of .col -->
+
+        <!-- Dog Information -->
+        <div class="col-lg-8">
+          <section class="row justify-content-center">
+            <div class="col-md-10 col-lg-9 col-xl-8 col-xxl-7">
+              <h2 class="display-3 mb-4">Meet Charlie!</h2>
+              <p class="lead">Male, 4 years old — Labrador Retriever Mix</p>
+              <p>Charlie is a gentle soul who loves people, belly rubs, and long walks in the park. He’s fully house-trained, great with kids, and knows basic commands. His tail never stops wagging!</p>
+              <a href="#" class="btn btn-primary btn-lg mt-4">Adopt Charlie</a>
+            </div> <!-- end of (inner) .col -->
+          </section> <!-- end of (inner) .row -->
+        </div> <!-- end of .col -->
+
+      </div> <!-- end of .row -->
+    </div> <!-- end of .container -->
+  </main>
+
+  <!-- optional Bootstrap JS bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+</body>
+
+</html>
