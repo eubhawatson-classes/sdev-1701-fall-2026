@@ -1,0 +1,144 @@
+/*
+LIGHT THEME
+  --bg: #f0f4f8;
+  --heading: #008ea1;
+  --para: #334e68;
+  --slider-bg: #cedfe6;
+
+DARK THEME
+  --bg: #1f2933;
+  --heading: #ff9d32;
+  --para: #9aa5b1;
+  --slider-bg: #3e4c59;
+
+FONTS
+    font-family: 'Bebas Neue', sans-serif;
+    font-family: 'Roboto', sans-serif;
+*/
+
+:root {
+    color-scheme: light dark;
+
+    --bg: light-dark(#f0f4f8, #1f2933);
+    --heading: light-dark(#00798a, #ff9d32);
+    --para: light-dark(#334e68, #9aa5b1);
+    --slider-bg: light-dark(#cedfe6, #3e4c59);
+}
+
+[data-theme="light"] {
+    color-scheme: light;
+}
+
+[data-theme="dark"] {
+    color-scheme: dark;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--para);
+    font-family: 'Roboto', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 300;
+    text-align: center;
+}
+
+.flex-container {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+}
+
+h1,
+h2 {
+    color: var(--heading);
+    text-transform: uppercase;
+}
+
+.toggle-container {
+    flex-direction: column;
+    /* 
+        100vh -> This is the full height of the viewport.
+        - 4rem -> This subtracts the height of the footer, so the footer can fit at the bottom of the page (and isn't pushed down).
+    */
+    min-height: calc(100vh - 4rem);
+    padding: 1rem;
+
+    h1 {
+        font-family: 'Bebas Neue', sans-serif;
+        font-size: 5.4rem;
+        letter-spacing: 0.1rem;
+        line-height: 1;
+    }
+
+    p {
+        margin: 0 0 4rem;
+        text-transform: uppercase;
+    }
+}
+
+footer {
+    border-top: 1px solid var(--slider-bg);
+    font-size: 1rem;
+    height: 4rem;
+    padding: 1.4rem;
+
+    .flex-container {
+        flex-wrap: wrap;
+    }
+}
+
+/* The Switch Component */
+
+.theme-switch {
+    /* The SVG icons use currentColor, so they will pick up whatever `color` value we assign to this container. */
+    color: var(--heading);
+    cursor: pointer;
+    gap: 1rem;
+
+    svg {
+        width: 3rem;
+    }
+
+    /* 
+        We're going to take our checkbox and turn it into a track with a knob (circle).
+
+        appearance: none; -> This wipes the browser's built-in checkbox look, so we can draw our own without breaking things.
+    */
+    input[type="checkbox"] {
+        appearance: none;
+        background-color: var(--slider-bg);
+        border-radius: 1.5rem;
+        height: 3rem;
+        width: 8rem;
+
+        /* 
+            The Knob
+
+            This is the little circle that runs along the track. We are using a pseudo-element (::before) to inject something that doesn't exist into the document.
+
+            In order to use this pseudo-element, we need to inject some content. In our case, we're using a null string.
+        */
+        &::before {
+            background-color: var(--heading);
+            border-radius: 50%;
+            content: "";
+            display: block;
+            height: 2.25rem;
+            margin: 0.375rem;
+            transition: margin-left 0.3s;
+            width: 2.25rem;
+        }
+
+        /* 
+            :checked -> A checkbox can either be :checked or :not(:checked) and we can apply different styles depending upon its state. Here, we'll send the knob (the circle) across the track.
+        */
+        &:checked::before {
+            margin-left: 5.375rem;
+        }
+
+        &:focus-visible {
+            outline: 0.25rem solid var(--heading);
+            outline-offset: 0.25rem;
+        }
+    }
+}

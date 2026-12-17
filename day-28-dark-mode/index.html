@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Light &amp; Dark Mode</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/styles.css">
+
+    <!-- Scripts -->
+    <script src="js/main.js" defer></script>
+</head>
+
+<body>
+    <main>
+        <section class="flex-container toggle-container">
+            <h1>It's like night &amp; day.</h1>
+            <p>Toggle night mode on or off by flipping the switch below.</p>
+
+            <label for="darkMode" class="flex-container theme-switch">
+                <!-- Sun icon. It's decoration, so aria-hidden tells screen readers to skip it. -->
+                <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.36 6.36-.7-.7M6.34 6.34l-.7-.7m12.72 0-.7.7M6.34 17.66l-.7.7M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+
+                <!-- 
+                    role="switch" -> makes screen readers say "on" and "off" instead of "checked".
+                    aria-label -> gives the input a name, since the icons don't have any text.
+                -->
+                <input type="checkbox" id="darkMode" role="switch" aria-label="Dark mode" aria-describedby="theme-note">
+
+                <!-- Moon icon -->
+                <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20.35 15.35a9 9 0 0 1-11.7-11.7A9 9 0 0 0 12 21a9 9 0 0 0 8.35-5.65" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </label>
+        </section>
+    </main>
+
+    <footer>
+        <section class="flex-container">
+            <h2>Disclaimer</h2>
+            <p id="theme-note">: Your choice is saved in this browser.</p>
+        </section>
+    </footer>
+</body>
+
+</html>
